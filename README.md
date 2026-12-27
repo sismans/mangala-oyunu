@@ -3,12 +3,13 @@
 <h2 align="center">⬇ <a href="https://github.com/sismans/mangala-oyunu/releases/latest/download/Mangala-Pardus.zip">Pardus / Linux için indir</a></h2>
 <h2 align="center">⬇ <a href="https://github.com/sismans/mangala-oyunu/releases/latest/download/Mangala-Windows.zip">Windows için indir</a></h2>
 <p align="center"><b>Sürüm 1.0</b> · Kurulum gerektirmez · İnternetsiz çalışır · Ücretsiz</p>
+<p align="center"><a href="https://sismans.github.io/mangala-oyunu/">Tanıtım ve indirme sayfası</a></p>
 
-<p align="center"><img src="ekran/mac.jpg" width="820" alt="Bilgisayara karşı maç, oynama ipucu açık"></p>
+<p align="center"><img src="docs/ekran/mac.jpg" width="820" alt="Bilgisayara karşı maç, oynama ipucu açık"></p>
 <p align="center">
-  <img src="ekran/menu.jpg" width="270" alt="Ana menü">
-  <img src="ekran/ders.jpg" width="270" alt="Adım adım öğretici">
-  <img src="ekran/osmanli.jpg" width="270" alt="Osmanlı görünümü, iki kişilik oyun">
+  <img src="docs/ekran/menu.jpg" width="270" alt="Ana menü">
+  <img src="docs/ekran/ders.jpg" width="270" alt="Adım adım öğretici">
+  <img src="docs/ekran/osmanli.jpg" width="270" alt="Osmanlı görünümü, iki kişilik oyun">
 </p>
 
 Türk zekâ ve strateji oyunu Mangala'nın üç boyutlu, Türkçe bilgisayar sürümü. Tek başına bilgisayara karşı veya aynı cihazda iki kişi oynanır. Bilmeyenler için beş hamlelik bir öğretici vardır.
@@ -36,7 +37,7 @@ Görüntü açılmazsa aynı klasördeki `Uyumluluk.sh` veya `Uyumluluk.bat` ile
 4. Son taş kendi boş kuyuna düşerse ve karşısında taş varsa ikisini de alırsın.
 5. Taşları ilk biten oyuncu rakibin kalan taşlarını da alır. Hazinesinde en çok taş olan seti kazanır.
 
-Kaynaklar ve yorumlanan maddeler: [KURALLAR.md](KURALLAR.md)
+Kaynaklar ve yorumlanan maddeler: [KURALLAR.md](docs/KURALLAR.md)
 
 ## Oynama
 
@@ -61,12 +62,12 @@ Ana menüde Klasik veya Osmanlı görünümünü seç. Osmanlı temasında her t
 
 **Bilgisayara karşı oyna** tek set, üç setlik tur ve beşli seri sunar. Çırak bazen rastgele oynar. Kalfa hemen taş getiren hamleleri ve tekrar oynama fırsatlarını sıralar. Usta için zaman bütçeli, iteratif derinleşen alfa-beta araması ayrı iş parçacığındadır. Tek sette Çırak veya Kalfa karşısında oynama ipuçları kullanılabilir. İpuçlarını Ayarlar ekranındaki **Oynama ipuçları** düğmesinden veya maç sırasında üst çubuktan kapatabilirsin; seçim kaydedilir. Usta ve çok setli maçlarda yardımlar kapanır. İpuçları açıksa maç sonunda daha fazla anlık kazanç getiren bir hamle saptanırsa aynı konumu tekrar deneyebilirsin. Bu kısa değerlendirme uzun vadede en iyi hamleyi garanti etmez.
 
-[Kurallar ve 15 bağlantının incelemesi](KURALLAR.md) · [Varlıklar, kaynak bağlantıları ve lisanslar](VARLIKLAR.md)
+[Kurallar ve 15 bağlantının incelemesi](docs/KURALLAR.md) · [Varlıklar, kaynak bağlantıları ve lisanslar](docs/VARLIKLAR.md)
 
 ## Godot ile açma ve sahne düzeni
 
 1. Godot 4.8 stable standart sürümünde project.godot dosyasını içe aktar. İlk açılışta HDR ve PBR dokularının yerel işlenmesini bekle.
-2. F5 ile Main.tscn başlar. Node3D köküne bağlı src/Main.gd sahneyi çalışırken kurar. Düzenleyicide boş kök görmek normaldir. Çalışan düğümleri Uzak sahne ağacından inceleyebilirsin.
+2. F5 ile src/Main.tscn başlar. Node3D köküne bağlı src/Main.gd sahneyi çalışırken kurar. Düzenleyicide boş kök görmek normaldir. Çalışan düğümleri Uzak sahne ağacından inceleyebilirsin.
 3. src/core yalnızca oyunu ve aramayı yönetir. Küçük kuyular 0–5 ve 7–12, hazineler 6 ve 13, karşı konum 12−i. src/tutorial öğretim akışını, src/ui arayüzü, src/audio yerel oynatmayı yürütür.
 4. src/visuals altında BoardBuilder3D geometrileri, ThemeManager PBR ve ortamı, CameraDirector kamera ve tıklama izdüşümünü, StoneManager3D yuvaları ve hareketi, VFXManager ışık ve parçacıkları yönetir. Kamera hedefi tahta yüzeyinde y=0. Kuyu aralığı 1,6 birimdir.
 5. Forward+ ve Dengeli varsayılandır. Dengeli modda HDR, yönlü gölge, SSAO, ACES ve parlama kullanılır. Yüksek ayrıca SDFGI, SSIL, SSR, hacimsel sis, toz ve uzak odak bulanıklığını açar. Compatibility modunda gelişmiş efektler, ekran kırılması ve GPU izleri kapanır. Desteklenen temel halka ve yay efektleri kalır.
@@ -96,11 +97,11 @@ godot --headless --export-release "Windows Desktop"
 
 Her iki hedef x86-64 ve gömülü PCK kullanır. Dağıtımda lisans bildirimlerini ve uyumluluk başlatıcılarını birlikte taşı. Son kontrolü hedef işletim sisteminde ağ kapalıyken yap. Önbelleksiz ilk çalıştırmada shader hazırlığı zaman alabilir.
 
-İki hedefi ve zip paketlerini tek seferde üretmek için `GODOT=/yol/godot sh paketle.sh` kullan. `v` ile başlayan bir etiket gönderildiğinde GitHub Actions aynı paketleri üretip sürüm sayfasına ekler.
+İki hedefi ve zip paketlerini tek seferde üretmek için `GODOT=/yol/godot sh paket/paketle.sh` kullan. `v` ile başlayan bir etiket gönderildiğinde GitHub Actions aynı paketleri üretip sürüm sayfasına ekler.
 
 ## Lisans
 
-Kaynak kod [MIT](LICENSE) lisanslıdır. Yazı tipi, kaplama, ses ve müzikle ilgili bilgiler [VARLIKLAR.md](VARLIKLAR.md) dosyasındadır.
+Kaynak kod [MIT](LICENSE) lisanslıdır. Yazı tipi, kaplama, ses ve müzikle ilgili bilgiler [VARLIKLAR.md](docs/VARLIKLAR.md) dosyasındadır.
 
 ## Geliştirici
 

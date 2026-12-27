@@ -28,6 +28,6 @@ jobs:
           "$GODOT" --headless -s tests/test_rules.gd
           "$GODOT" --headless -s tests/test_reference.gd
       - name: Paketle
-        run: sh paketle.sh
+        run: sh paket/paketle.sh
       - name: Yayımla
-        run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" build/Mangala-Pardus.zip build/Mangala-Windows.zip --title "Mangala ${GITHUB_REF_NAME#v}" --notes-file SURUM.md
+        run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" build/Mangala-Pardus.zip build/Mangala-Windows.zip --title "Mangala ${GITHUB_REF_NAME#v}" --notes-file docs/SURUM.md

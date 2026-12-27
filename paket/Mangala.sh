@@ -5,7 +5,7 @@ cd "$(dirname "$0")"
 if [ -f ./Mangala.x86_64 ]; then
     game=./Mangala.x86_64
 else
-    game=./build/Pardus/Mangala.x86_64
+    game=../build/Pardus/Mangala.x86_64
 fi
 if [ ! -f "$game" ]; then
     printf '%s\n' "Mangala.x86_64 bulunamadı. Pardus paketinin tamamını aynı klasöre çıkarın." >&2
