@@ -1,0 +1,33 @@
+name: Sürüm
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  paket:
+    runs-on: ubuntu-latest
+    env:
+      SURUM: 4.8-stable
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot kur
+        run: |
+          adres=https://github.com/godotengine/godot/releases/download/$SURUM/Godot_v$SURUM
+          curl -fsSL -o /tmp/godot.zip "${adres}_linux.x86_64.zip"
+          curl -fsSL -o /tmp/sablon.tpz "${adres}_export_templates.tpz"
+          unzip -q /tmp/godot.zip -d /tmp/godot
+          hedef=~/.local/share/godot/export_templates/4.8.stable
+          mkdir -p "$hedef"
+          unzip -jq /tmp/sablon.tpz templates/linux_release.x86_64 templates/windows_release_x86_64.exe templates/version.txt -d "$hedef"
+          echo "GODOT=/tmp/godot/Godot_v${SURUM}_linux.x86_64" >> "$GITHUB_ENV"
+      - name: Kuralları test et
+        run: |
+          "$GODOT" --headless --import
+          "$GODOT" --headless -s tests/test_rules.gd
+          "$GODOT" --headless -s tests/test_reference.gd
+      - name: Paketle
+        run: sh paketle.sh
+      - name: Yayımla
+        run: gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" build/Mangala-Pardus.zip build/Mangala-Windows.zip --title "Mangala ${GITHUB_REF_NAME#v}" --notes-file SURUM.md

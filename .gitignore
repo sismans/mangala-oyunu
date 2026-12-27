@@ -1,0 +1,5 @@
+.godot/
+build/
+*.tmp
+# Bu bilgisayara özel mutlak yol içerir
+Mangala.desktop
